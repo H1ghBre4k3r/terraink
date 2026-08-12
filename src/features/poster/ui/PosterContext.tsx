@@ -33,6 +33,7 @@ import {
   defaultLayoutId,
   getLayoutOption,
 } from "@/features/layout/infrastructure/layoutRepository";
+import type { Layout } from "@/features/layout/domain/types";
 import { defaultThemeName } from "@/features/theme/infrastructure/themeRepository";
 import {
   DEFAULT_POSTER_WIDTH_CM,
@@ -119,6 +120,7 @@ const PosterDispatchContext = createContext<PosterDispatchContextValue | null>(n
 interface PosterContextValue {
   state: PosterState;
   dispatch: React.Dispatch<PosterAction>;
+  selectedLayout: Layout | null;
   selectedTheme: ResolvedTheme;
   effectiveTheme: ResolvedTheme;
   mapStyle: StyleSpecification;
@@ -142,6 +144,11 @@ export function PosterProvider({ children }: { children: ReactNode }) {
   const selectedTheme = useMemo(
     () => getTheme(state.form.theme),
     [state.form.theme],
+  );
+
+  const selectedLayout = useMemo(
+    () => getLayoutOption(state.form.layout),
+    [state.form.layout],
   );
 
   const effectiveTheme = useMemo(() => {
@@ -250,12 +257,13 @@ export function PosterProvider({ children }: { children: ReactNode }) {
     () => ({
       state,
       dispatch,
+      selectedLayout,
       selectedTheme,
       effectiveTheme,
       mapStyle,
       mapRef,
     }),
-    [state, selectedTheme, effectiveTheme, mapStyle],
+    [state, selectedLayout, selectedTheme, effectiveTheme, mapStyle],
   );
 
   return (

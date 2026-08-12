@@ -178,6 +178,26 @@
           "posterHeightCm": 16.88
         },
         {
+          "id": "wallpaper_desktop_8k",
+          "name": "Desktop 8K",
+          "description": "8K UHD wallpaper with 16:9 ratio.",
+          "width": 7680,
+          "height": 4320,
+          "unit": "px",
+          "posterWidthCm": 30,
+          "posterHeightCm": 16.88
+        },
+        {
+          "id": "wallpaper_desktop_16k",
+          "name": "Desktop 16K",
+          "description": "16K UHD wallpaper with 16:9 ratio.",
+          "width": 15360,
+          "height": 8640,
+          "unit": "px",
+          "posterWidthCm": 30,
+          "posterHeightCm": 16.88
+        },
+        {
           "id": "wallpaper_ultrawide",
           "name": "Desktop Ultrawide",
           "description": "Ultrawide wallpaper for 21:9 style monitors.",

@@ -95,7 +95,8 @@ function writePosterExportCount(nextCount: number): void {
  * 5. Download.
  */
 export function useExport() {
-  const { state, dispatch, effectiveTheme, mapRef } = usePosterContext();
+  const { state, dispatch, effectiveTheme, mapRef, selectedLayout } =
+    usePosterContext();
   const { form } = state;
   const hasVisibleMarkers = form.showMarkers && state.markers.length > 0;
   const visibleRoutes = useMemo(
@@ -169,7 +170,13 @@ export function useExport() {
             : {}),
         };
 
-        const size = resolveCanvasSize(widthInches, heightInches);
+        const size = resolveCanvasSize(
+          widthInches,
+          heightInches,
+          selectedLayout?.unit === "px"
+            ? { width: selectedLayout.width, height: selectedLayout.height }
+            : undefined,
+        );
 
         const lat = Number(form.latitude) || 0;
         const lon = Number(form.longitude) || 0;
@@ -267,6 +274,7 @@ export function useExport() {
     [
       mapRef,
       form,
+      selectedLayout,
       effectiveTheme,
       dispatch,
       hasVisibleMarkers,
